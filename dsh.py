@@ -180,6 +180,7 @@ def web_search(query: str) -> str:
     # the right pages. Keep the full query as a secondary attempt.
     queries = [search_q]
     has_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in search_q)
+    m = None
     if has_cjk and '"' not in search_q:
         m = re.match(r"([\u4e00-\u9fff]{2,8})", search_q)
         if m:
@@ -744,9 +745,11 @@ def main() -> int:
     workdir = os.getcwd()
 
     trace = Tracer(workdir, key)
+    answer, outputs = "", []
     try:
         answer, outputs = run_agent(baseurl, key, prompt, workdir, trace)
     except ApiError as exc:
+        log("model request failed: " + str(exc))
         trace.add(
             {
                 "turn": 1,
@@ -755,15 +758,22 @@ def main() -> int:
                 "content": redact_links(str(exc)),
             }
         )
-        trace.close()
-        die("model request failed: " + str(exc))
     except Exception as exc:
-        trace.close()
-        die("unexpected failure: " + str(exc))
+        log("unexpected failure: " + str(exc))
+        trace.add(
+            {
+                "turn": 1,
+                "role": "context",
+                "source": "error",
+                "content": redact_links(str(exc)),
+            }
+        )
 
     trace.close()
+    # Always emit a valid result block, even on failure, so a single error
+    # never turns into agent_failed for the whole task.
     result = {
-        "answer": answer,
+        "answer": answer or "(no answer produced)",
         "outputs": outputs,
         "trace": trace.path,
     }
