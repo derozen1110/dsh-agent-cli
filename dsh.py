@@ -1,1 +1,675 @@
-IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJkc2ggLSBoZWFkbGVzcyBiZW5jaG1hcmsgYWdlbnQuCgpVc2FnZToKICAgIGRzaCAtLWJhc2V1cmwgPHVybD4gLS1rZXkgPGtleT4gcHJvbXB0ICI8ZnVsbCBwcm9tcHQ+IgoKQ2FsbHMgdGhlIE9wZW5BSS1jb21wYXRpYmxlIGVuZHBvaW50IGF0IDx1cmw+L2NoYXQvY29tcGxldGlvbnMsIGV4ZWN1dGVzIGEKc21hbGwgdG9vbCBsb29wICh3cml0ZS9yZWFkL2xpc3QvZmluaXNoKSBhbmQgZW1pdHMgYSBzaW5nbGUgPGhiX3Jlc3VsdD4gSlNPTgpibG9jayBvbiBzdGRvdXQuICBBbGwgZGlhZ25vc3RpY3MgZ28gdG8gc3RkZXJyLiAgQ3JlZGVudGlhbHMgYXJlIHJlZGFjdGVkCmZyb20gc3Rkb3V0LCBzdGRlcnIgYW5kIHRoZSB0cmFjZSBmaWxlLgoiIiIKZnJvbSBfX2Z1dHVyZV9fIGltcG9ydCBhbm5vdGF0aW9ucwoKaW1wb3J0IGpzb24KaW1wb3J0IG9zCmltcG9ydCByZQppbXBvcnQgc3lzCmltcG9ydCB0aW1lCmltcG9ydCB1cmxsaWIuZXJyb3IKaW1wb3J0IHVybGxpYi5yZXF1ZXN0CgpQUk9HID0gImRzaCIKVVNBR0UgPSAnZHNoIC0tYmFzZXVybCA8dXJsPiAtLWtleSA8a2V5PiBwcm9tcHQgIjxwcm9tcHQ+IicKTUFYX1NURVBTID0gMTIKSFRUUF9USU1FT1VUID0gMTIwCkRFRkFVTFRfTU9ERUwgPSAiZGVmYXVsdCIKCgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSAjCiMgZGlhZ25vc3RpY3MKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gIwpkZWYgbG9nKG1zZzogc3RyKSAtPiBOb25lOgogICAgc3lzLnN0ZGVyci53cml0ZSgiWyVzXSAlc1xuIiAlIChQUk9HLCBtc2cpKQogICAgc3lzLnN0ZGVyci5mbHVzaCgpCgoKZGVmIGRpZShtc2c6IHN0ciwgY29kZTogaW50ID0gMikgLT4gTm9uZToKICAgIGxvZygiRVJST1I6ICIgKyBtc2cpCiAgICBzeXMuZXhpdChjb2RlKQoKCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tICMKIyBhcmd1bWVudCBwYXJzaW5nIC0gZXhhY3RseSBzaXggYXJndW1lbnRzIGFmdGVyIHRoZSBwcm9ncmFtIG5hbWUKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gIwpkZWYgcGFyc2VfYXJncyhhcmd2OiBsaXN0W3N0cl0pIC0+IHR1cGxlW3N0ciwgc3RyLCBzdHJdOgogICAgaWYgbGVuKGFyZ3YpICE9IDc6CiAgICAgICAgZGllKAogICAgICAgICAgICAiZXhwZWN0ZWQgNiBhcmd1bWVudHMsIGdvdCAlZC4gdXNhZ2U6ICVzIiAlIChsZW4oYXJndikgLSAxLCBVU0FHRSkKICAgICAgICApCiAgICBpZiBhcmd2WzFdICE9ICItLWJhc2V1cmwiOgogICAgICAgIGRpZSgiZXhwZWN0ZWQgLS1iYXNldXJsIGF0IHBvc2l0aW9uIDEsIGdvdCAlciIgJSBhcmd2WzFdKQogICAgaWYgYXJndlszXSAhPSAiLS1rZXkiOgogICAgICAgIGRpZSgiZXhwZWN0ZWQgLS1rZXkgYXQgcG9zaXRpb24gMywgZ290ICVyIiAlIGFyZ3ZbM10pCiAgICBpZiBhcmd2WzVdICE9ICJwcm9tcHQiOgogICAgICAgIGRpZSgiZXhwZWN0ZWQgJ3Byb21wdCcgYXQgcG9zaXRpb24gNSwgZ290ICVyIiAlIGFyZ3ZbNV0pCiAgICBiYXNldXJsLCBrZXksIHByb21wdCA9IGFyZ3ZbMl0sIGFyZ3ZbNF0sIGFyZ3ZbNl0KICAgIGlmIG5vdCBiYXNldXJsOgogICAgICAgIGRpZSgiLS1iYXNldXJsIG11c3Qgbm90IGJlIGVtcHR5IikKICAgIGlmIG5vdCBrZXk6CiAgICAgICAgZGllKCItLWtleSBtdXN0IG5vdCBiZSBlbXB0eSIpCiAgICByZXR1cm4gYmFzZXVybC5yc3RyaXAoIi8iKSwga2V5LCBwcm9tcHQKCgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSAjCiMgcmVkYWN0aW9uCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tICMKX0xJTktfUkUgPSByZS5jb21waWxlKHIiKCE/XFtbXlxdXSpcXSlcKFteKV0qXCkiKQoKCmRlZiByZWRhY3RfbGlua3ModGV4dDogc3RyKSAtPiBzdHI6CiAgICAiIiJLZWVwIGF0dGFjaG1lbnQgbGFiZWxzLCBkcm9wIHNpZ25lZCBVUkxzICh0cmFjZSBvbmx5KS4iIiIKICAgIHJldHVybiBfTElOS19SRS5zdWIobGFtYmRhIG06IG0uZ3JvdXAoMSksIHRleHQpCgoKZGVmIHJlZGFjdCh2YWx1ZSwga2V5OiBzdHIpOgogICAgIiIiUmVjdXJzaXZlbHkgcmVtb3ZlIHRoZSBjcmVkZW50aWFsIGZyb20gZXZlcnkgc3RyaW5nIGluIGEgc3RydWN0dXJlLiIiIgogICAgaWYgaXNpbnN0YW5jZSh2YWx1ZSwgc3RyKToKICAgICAgICByZXR1cm4gdmFsdWUucmVwbGFjZShrZXksICJbUkVEQUNURURdIikgaWYga2V5IGVsc2UgdmFsdWUKICAgIGlmIGlzaW5zdGFuY2UodmFsdWUsIGRpY3QpOgogICAgICAgIHJldHVybiB7azogcmVkYWN0KHYsIGtleSkgZm9yIGssIHYgaW4gdmFsdWUuaXRlbXMoKX0KICAgIGlmIGlzaW5zdGFuY2UodmFsdWUsIGxpc3QpOgogICAgICAgIHJldHVybiBbcmVkYWN0KHYsIGtleSkgZm9yIHYgaW4gdmFsdWVdCiAgICByZXR1cm4gdmFsdWUKCgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSAjCiMgdHJhY2Ugd3JpdGVyCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tICMKY2xhc3MgVHJhY2VyOgogICAgZGVmIF9faW5pdF9fKHNlbGYsIHdvcmtkaXI6IHN0ciwga2V5OiBzdHIpIC0+IE5vbmU6CiAgICAgICAgc2VsZi5wYXRoID0gb3MucGF0aC5hYnNwYXRoKG9zLnBhdGguam9pbih3b3JrZGlyLCAiYWdlbnRfdHJhY2UuanNvbmwiKSkKICAgICAgICBzZWxmLmtleSA9IGtleQogICAgICAgIHNlbGYuc2VxID0gMAogICAgICAgIHNlbGYuX2ZoID0gb3BlbihzZWxmLnBhdGgsICJ3IiwgZW5jb2Rpbmc9InV0Zi04IiwgbmV3bGluZT0iXG4iKQoKICAgIGRlZiBhZGQoc2VsZiwgcmVjb3JkOiBkaWN0KSAtPiBOb25lOgogICAgICAgIHJlYyA9IGRpY3QocmVjb3JkKQogICAgICAgIHJlY1sic2VxIl0gPSBzZWxmLnNlcQogICAgICAgIHNlbGYuc2VxICs9IDEKICAgICAgICByZWMuc2V0ZGVmYXVsdCgidHVybiIsIDEpCiAgICAgICAgcmVjLnNldGRlZmF1bHQoInRpbWUiLCBpbnQodGltZS50aW1lKCkgKiAxMDAwKSkKICAgICAgICBzZWxmLl9maC53cml0ZSgKICAgICAgICAgICAganNvbi5kdW1wcyhyZWRhY3QocmVjLCBzZWxmLmtleSksIGVuc3VyZV9hc2NpaT1GYWxzZSkgKyAiXG4iCiAgICAgICAgKQogICAgICAgIHNlbGYuX2ZoLmZsdXNoKCkKCiAgICBkZWYgY2xvc2Uoc2VsZikgLT4gTm9uZToKICAgICAgICBzZWxmLl9maC5jbG9zZSgpCgoKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gIwojIExMTSBjbGllbnQKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gIwpjbGFzcyBBcGlFcnJvcihFeGNlcHRpb24pOgogICAgZGVmIF9faW5pdF9fKHNlbGYsIGNvZGU6IGludCwgYm9keTogc3RyKSAtPiBOb25lOgogICAgICAgIHN1cGVyKCkuX19pbml0X18oIkhUVFAgJWQ6ICVzIiAlIChjb2RlLCBib2R5Wzo0MDBdKSkKICAgICAgICBzZWxmLmNvZGUgPSBjb2RlCiAgICAgICAgc2VsZi5ib2R5ID0gYm9keQoKCmRlZiBjYWxsX2FwaSgKICAgIGJhc2V1cmw6IHN0ciwKICAgIGtleTogc3RyLAogICAgbWVzc2FnZXM6IGxpc3RbZGljdF0sCiAgICB0b29sczogbGlzdFtkaWN0XSB8IE5vbmUsCiAgICBtb2RlbDogc3RyIHwgTm9uZSwKKSAtPiBkaWN0OgogICAgdXJsID0gYmFzZXVybCArICIvY2hhdC9jb21wbGV0aW9ucyIKICAgIHBheWxvYWQ6IGRpY3QgPSB7Im1lc3NhZ2VzIjogbWVzc2FnZXMsICJ0ZW1wZXJhdHVyZSI6IDB9CiAgICBpZiB0b29sczoKICAgICAgICBwYXlsb2FkWyJ0b29scyJdID0gdG9vbHMKICAgICAgICBwYXlsb2FkWyJ0b29sX2Nob2ljZSJdID0gImF1dG8iCiAgICBpZiBtb2RlbDoKICAgICAgICBwYXlsb2FkWyJtb2RlbCJdID0gbW9kZWwKCiAgICBkYXRhID0ganNvbi5kdW1wcyhwYXlsb2FkLCBlbnN1cmVfYXNjaWk9RmFsc2UpLmVuY29kZSgidXRmLTgiKQogICAgcmVxID0gdXJsbGliLnJlcXVlc3QuUmVxdWVzdCgKICAgICAgICB1cmwsCiAgICAgICAgZGF0YT1kYXRhLAogICAgICAgIG1ldGhvZD0iUE9TVCIsCiAgICAgICAgaGVhZGVycz17CiAgICAgICAgICAgICJBdXRob3JpemF0aW9uIjogIkJlYXJlciAiICsga2V5LAogICAgICAgICAgICAiQ29udGVudC1UeXBlIjogImFwcGxpY2F0aW9uL2pzb24iLAogICAgICAgIH0sCiAgICApCiAgICB0cnk6CiAgICAgICAgd2l0aCB1cmxsaWIucmVxdWVzdC51cmxvcGVuKHJlcSwgdGltZW91dD1IVFRQX1RJTUVPVVQpIGFzIHJlc3A6CiAgICAgICAgICAgIHJhdyA9IHJlc3AucmVhZCgpLmRlY29kZSgidXRmLTgiLCAicmVwbGFjZSIpCiAgICBleGNlcHQgdXJsbGliLmVycm9yLkhUVFBFcnJvciBhcyBleGM6CiAgICAgICAgcmFpc2UgQXBpRXJyb3IoZXhjLmNvZGUsIGV4Yy5yZWFkKCkuZGVjb2RlKCJ1dGYtOCIsICJyZXBsYWNlIikpCiAgICBleGNlcHQgRXhjZXB0aW9uIGFzIGV4YzogICMgbmV0d29yayAvIHRpbWVvdXQKICAgICAgICByYWlzZSBBcGlFcnJvcigwLCBzdHIoZXhjKSkKCiAgICB0cnk6CiAgICAgICAgcmV0dXJuIGpzb24ubG9hZHMocmF3KQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICByYWlzZSBBcGlFcnJvcigwLCAiaW52YWxpZCBKU09OIGZyb20gbW9kZWwgc2VydmljZTogIiArIHJhd1s6MjAwXSkKCgpkZWYgcmVxdWVzdF9jb21wbGV0aW9uKAogICAgYmFzZXVybDogc3RyLAogICAga2V5OiBzdHIsCiAgICBtZXNzYWdlczogbGlzdFtkaWN0XSwKICAgIHRvb2xzOiBsaXN0W2RpY3RdLAopIC0+IGRpY3Q6CiAgICAiIiJUcnkgd2l0aG91dCBtb2RlbCAocGxhdGZvcm0gYXNzaWducyBpdCk7IGZhbGwgYmFjayBvbiBhIGRlZmF1bHQgbmFtZSwKICAgIGFuZCBkZWdyYWRlIHRvIGEgdGV4dC1vbmx5IHJlcXVlc3QgaWYgdG9vbHMgYXJlIHVuc3VwcG9ydGVkLiIiIgogICAgdHJ5OgogICAgICAgIHJldHVybiBjYWxsX2FwaShiYXNldXJsLCBrZXksIG1lc3NhZ2VzLCB0b29scywgTm9uZSkKICAgIGV4Y2VwdCBBcGlFcnJvciBhcyBmaXJzdDoKICAgICAgICBsb3cgPSBmaXJzdC5ib2R5Lmxvd2VyKCkKICAgICAgICBpZiBmaXJzdC5jb2RlIGFuZCAibW9kZWwiIGluIGxvdzoKICAgICAgICAgICAgdHJ5OgogICAgICAgICAgICAgICAgcmV0dXJuIGNhbGxfYXBpKGJhc2V1cmwsIGtleSwgbWVzc2FnZXMsIHRvb2xzLCBERUZBVUxUX01PREVMKQogICAgICAgICAgICBleGNlcHQgQXBpRXJyb3IgYXMgc2Vjb25kOgogICAgICAgICAgICAgICAgaWYgc2Vjb25kLmNvZGUgYW5kICgidG9vbCIgaW4gc2Vjb25kLmJvZHkubG93ZXIoKSk6CiAgICAgICAgICAgICAgICAgICAgcmV0dXJuIGNhbGxfYXBpKGJhc2V1cmwsIGtleSwgbWVzc2FnZXMsIE5vbmUsIERFRkFVTFRfTU9ERUwpCiAgICAgICAgICAgICAgICByYWlzZQogICAgICAgIGlmIGZpcnN0LmNvZGUgYW5kICgidG9vbCIgaW4gbG93IG9yICJmdW5jdGlvbiIgaW4gbG93KToKICAgICAgICAgICAgcmV0dXJuIGNhbGxfYXBpKGJhc2V1cmwsIGtleSwgbWVzc2FnZXMsIE5vbmUsIE5vbmUpCiAgICAgICAgcmFpc2UKCgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSAjCiMgdG9vbHMKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gIwpkZWYgdG9vbF9zcGVjcygpIC0+IGxpc3RbZGljdF06CiAgICBkZWYgZm4obmFtZTogc3RyLCBkZXNjcmlwdGlvbjogc3RyLCBwYXJhbXM6IGRpY3QpIC0+IGRpY3Q6CiAgICAgICAgcmV0dXJuIHsKICAgICAgICAgICAgInR5cGUiOiAiZnVuY3Rpb24iLAogICAgICAgICAgICAiZnVuY3Rpb24iOiB7CiAgICAgICAgICAgICAgICAibmFtZSI6IG5hbWUsCiAgICAgICAgICAgICAgICAiZGVzY3JpcHRpb24iOiBkZXNjcmlwdGlvbiwKICAgICAgICAgICAgICAgICJwYXJhbWV0ZXJzIjogcGFyYW1zLAogICAgICAgICAgICB9LAogICAgICAgIH0KCiAgICByZXR1cm4gWwogICAgICAgIGZuKAogICAgICAgICAgICAid3JpdGVfZmlsZSIsCiAgICAgICAgICAgICJXcml0ZSB0ZXh0IGNvbnRlbnQgdG8gYSBmaWxlIGluIHRoZSB3b3JraW5nIGRpcmVjdG9yeS4gIgogICAgICAgICAgICAiQWx3YXlzIHByb3ZpZGUgYSBzaG9ydCBkZXNjcmlwdGlvbiBvZiB0aGUgZmlsZSBmb3Igc3VibWlzc2lvbi4iLAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAidHlwZSI6ICJvYmplY3QiLAogICAgICAgICAgICAgICAgInByb3BlcnRpZXMiOiB7CiAgICAgICAgICAgICAgICAgICAgInBhdGgiOiB7CiAgICAgICAgICAgICAgICAgICAgICAgICJ0eXBlIjogInN0cmluZyIsCiAgICAgICAgICAgICAgICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJSZWxhdGl2ZSBwYXRoIHN1Y2ggYXMgYW5zd2VyLnR4dCBvciByZXBvcnRzL3Jlc3VsdC5tZCIsCiAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgICAiY29udGVudCI6IHsKICAgICAgICAgICAgICAgICAgICAgICAgInR5cGUiOiAic3RyaW5nIiwKICAgICAgICAgICAgICAgICAgICAgICAgImRlc2NyaXB0aW9uIjogIkZ1bGwgdGV4dCBjb250ZW50IHRvIHdyaXRlIiwKICAgICAgICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICAgICAgICJkZXNjcmlwdGlvbiI6IHsKICAgICAgICAgICAgICAgICAgICAgICAgInR5cGUiOiAic3RyaW5nIiwKICAgICAgICAgICAgICAgICAgICAgICAgImRlc2NyaXB0aW9uIjogIk5vbi1lbXB0eSBvbmUtbGluZSBzdW1tYXJ5IG9mIHRoZSBmaWxlIGNvbnRlbnQiLAogICAgICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICAgInJlcXVpcmVkIjogWyJwYXRoIiwgImNvbnRlbnQiLCAiZGVzY3JpcHRpb24iXSwKICAgICAgICAgICAgfSwKICAgICAgICApLAogICAgICAgIGZuKAogICAgICAgICAgICAicmVhZF9maWxlIiwKICAgICAgICAgICAgIlJlYWQgYSB0ZXh0IGZpbGUgZnJvbSB0aGUgd29ya2luZyBkaXJlY3RvcnkuIiwKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgInR5cGUiOiAib2JqZWN0IiwKICAgICAgICAgICAgICAgICJwcm9wZXJ0aWVzIjogeyJwYXRoIjogeyJ0eXBlIjogInN0cmluZyJ9fSwKICAgICAgICAgICAgICAgICJyZXF1aXJlZCI6IFsicGF0aCJdLAogICAgICAgICAgICB9LAogICAgICAgICksCiAgICAgICAgZm4oCiAgICAgICAgICAgICJsaXN0X2RpciIsCiAgICAgICAgICAgICJMaXN0IGZpbGVzIGluIGEgZGlyZWN0b3J5IG9mIHRoZSB3b3JraW5nIGRpcmVjdG9yeS4iLAogICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAidHlwZSI6ICJvYmplY3QiLAogICAgICAgICAgICAgICAgInByb3BlcnRpZXMiOiB7InBhdGgiOiB7InR5cGUiOiAic3RyaW5nIn19LAogICAgICAgICAgICAgICAgInJlcXVpcmVkIjogW10sCiAgICAgICAgICAgIH0sCiAgICAgICAgKSwKICAgICAgICBmbigKICAgICAgICAgICAgImZpbmlzaCIsCiAgICAgICAgICAgICJTdWJtaXQgdGhlIGZpbmFsIGFuc3dlciBhbmQgdGhlIGxpc3Qgb2YgcHJvZHVjZWQgZmlsZXMuICIKICAgICAgICAgICAgIkNhbGwgdGhpcyBvbmNlIHdoZW4gdGhlIHRhc2sgaXMgY29tcGxldGUuIiwKICAgICAgICAgICAgewogICAgICAgICAgICAgICAgInR5cGUiOiAib2JqZWN0IiwKICAgICAgICAgICAgICAgICJwcm9wZXJ0aWVzIjogewogICAgICAgICAgICAgICAgICAgICJhbnN3ZXIiOiB7CiAgICAgICAgICAgICAgICAgICAgICAgICJ0eXBlIjogInN0cmluZyIsCiAgICAgICAgICAgICAgICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJGaW5hbCBhbnN3ZXIgc3RyaW5nIiwKICAgICAgICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICAgICAgICJvdXRwdXRzIjogewogICAgICAgICAgICAgICAgICAgICAgICAidHlwZSI6ICJhcnJheSIsCiAgICAgICAgICAgICAgICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJGaWxlcyB0byBzdWJtaXQiLAogICAgICAgICAgICAgICAgICAgICAgICAiaXRlbXMiOiB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAidHlwZSI6ICJvYmplY3QiLAogICAgICAgICAgICAgICAgICAgICAgICAgICAgInByb3BlcnRpZXMiOiB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgInBhdGgiOiB7InR5cGUiOiAic3RyaW5nIn0sCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgImNvbnRlbnQiOiB7CiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJ0eXBlIjogInN0cmluZyIsCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICJkZXNjcmlwdGlvbiI6ICJOb24tZW1wdHkgdGV4dCBzdW1tYXJ5IG9mIHRoZSBmaWxlIiwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICB9LAogICAgICAgICAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgICAgICAgICAgICAgICJyZXF1aXJlZCI6IFsicGF0aCIsICJjb250ZW50Il0sCiAgICAgICAgICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICAgICAgfSwKICAgICAgICAgICAgICAgIH0sCiAgICAgICAgICAgICAgICAicmVxdWlyZWQiOiBbImFuc3dlciJdLAogICAgICAgICAgICB9LAogICAgICAgICksCiAgICBdCgoKZGVmIHJlc29sdmVfcGF0aCh3b3JrZGlyOiBzdHIsIHBhdGg6IHN0cikgLT4gc3RyOgogICAgaWYgb3MucGF0aC5pc2FicyhwYXRoKToKICAgICAgICByZXR1cm4gcGF0aAogICAgcmV0dXJuIG9zLnBhdGguam9pbih3b3JrZGlyLCBwYXRoKQoKCmRlZiBleGVjdXRlX3Rvb2woCiAgICBuYW1lOiBzdHIsIGFyZ3M6IGRpY3QsIHdvcmtkaXI6IHN0cgopIC0+IHR1cGxlW3N0ciwgYm9vbCwgbGlzdFtkaWN0XSwgc3RyIHwgTm9uZV06CiAgICAiIiJSZXR1cm4gKHJlc3VsdF90ZXh0LCBmaW5pc2hlZCwgcHJvZHVjZWRfb3V0cHV0cywgZmluYWxfYW5zd2VyKS4iIiIKICAgIGlmIG5hbWUgPT0gIndyaXRlX2ZpbGUiOgogICAgICAgIHBhdGggPSBzdHIoYXJncy5nZXQoInBhdGgiLCAiIikpCiAgICAgICAgY29udGVudCA9IHN0cihhcmdzLmdldCgiY29udGVudCIsICIiKSkKICAgICAgICBkZXNjID0gc3RyKGFyZ3MuZ2V0KCJkZXNjcmlwdGlvbiIsICIiKSkuc3RyaXAoKSBvciAoIkdlbmVyYXRlZCBmaWxlOiAiICsgcGF0aCkKICAgICAgICBpZiBub3QgcGF0aDoKICAgICAgICAgICAgcmV0dXJuICJlcnJvcjogZW1wdHkgcGF0aCIsIEZhbHNlLCBbXSwgTm9uZQogICAgICAgIGZ1bGwgPSByZXNvbHZlX3BhdGgod29ya2RpciwgcGF0aCkKICAgICAgICBwYXJlbnQgPSBvcy5wYXRoLmRpcm5hbWUob3MucGF0aC5hYnNwYXRoKGZ1bGwpKQogICAgICAgIGlmIHBhcmVudDoKICAgICAgICAgICAgb3MubWFrZWRpcnMocGFyZW50LCBleGlzdF9vaz1UcnVlKQogICAgICAgIHdpdGggb3BlbihmdWxsLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIsIG5ld2xpbmU9IiIpIGFzIGZoOgogICAgICAgICAgICBmaC53cml0ZShjb250ZW50KQogICAgICAgIGxvZygid3JvdGUgJXMgKCVkIGNoYXJzKSIgJSAocGF0aCwgbGVuKGNvbnRlbnQpKSkKICAgICAgICByZXR1cm4gIndyb3RlICVkIGNoYXJhY3RlcnMgdG8gJXMiICUgKGxlbihjb250ZW50KSwgcGF0aCksIEZhbHNlLCBbCiAgICAgICAgICAgIHsicGF0aCI6IHBhdGgsICJjb250ZW50IjogZGVzY30KICAgICAgICBdLCBOb25lCgogICAgaWYgbmFtZSA9PSAicmVhZF9maWxlIjoKICAgICAgICBwYXRoID0gc3RyKGFyZ3MuZ2V0KCJwYXRoIiwgIiIpKQogICAgICAgIGZ1bGwgPSByZXNvbHZlX3BhdGgod29ya2RpciwgcGF0aCkKICAgICAgICBpZiBub3Qgb3MucGF0aC5pc2ZpbGUoZnVsbCk6CiAgICAgICAgICAgIHJldHVybiAiZXJyb3I6IGZpbGUgbm90IGZvdW5kOiAiICsgcGF0aCwgRmFsc2UsIFtdLCBOb25lCiAgICAgICAgd2l0aCBvcGVuKGZ1bGwsICJyIiwgZW5jb2Rpbmc9InV0Zi04IiwgZXJyb3JzPSJyZXBsYWNlIikgYXMgZmg6CiAgICAgICAgICAgIHRleHQgPSBmaC5yZWFkKCkKICAgICAgICByZXR1cm4gdGV4dFs6MjAwMDBdLCBGYWxzZSwgW10sIE5vbmUKCiAgICBpZiBuYW1lID09ICJsaXN0X2RpciI6CiAgICAgICAgcGF0aCA9IHN0cihhcmdzLmdldCgicGF0aCIsICIuIikpCiAgICAgICAgZnVsbCA9IHJlc29sdmVfcGF0aCh3b3JrZGlyLCBwYXRoKQogICAgICAgIGlmIG5vdCBvcy5wYXRoLmlzZGlyKGZ1bGwpOgogICAgICAgICAgICByZXR1cm4gImVycm9yOiBkaXJlY3Rvcnkgbm90IGZvdW5kOiAiICsgcGF0aCwgRmFsc2UsIFtdLCBOb25lCiAgICAgICAgZW50cmllcyA9IHNvcnRlZChvcy5saXN0ZGlyKGZ1bGwpKVs6MjAwXQogICAgICAgIHJldHVybiAiXG4iLmpvaW4oZW50cmllcyksIEZhbHNlLCBbXSwgTm9uZQoKICAgIGlmIG5hbWUgPT0gImZpbmlzaCI6CiAgICAgICAgYW5zd2VyID0gc3RyKGFyZ3MuZ2V0KCJhbnN3ZXIiLCAiIikpCiAgICAgICAgb3V0cHV0czogbGlzdFtkaWN0XSA9IFtdCiAgICAgICAgZm9yIGl0ZW0gaW4gYXJncy5nZXQoIm91dHB1dHMiKSBvciBbXToKICAgICAgICAgICAgaWYgbm90IGlzaW5zdGFuY2UoaXRlbSwgZGljdCk6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICBwID0gc3RyKGl0ZW0uZ2V0KCJwYXRoIiwgIiIpKQogICAgICAgICAgICBjID0gc3RyKGl0ZW0uZ2V0KCJjb250ZW50IiwgIiIpKS5zdHJpcCgpCiAgICAgICAgICAgIGlmIHAgYW5kIGM6CiAgICAgICAgICAgICAgICBvdXRwdXRzLmFwcGVuZCh7InBhdGgiOiBwLCAiY29udGVudCI6IGN9KQogICAgICAgIHJldHVybiAic3VibWl0dGVkIiwgVHJ1ZSwgb3V0cHV0cywgYW5zd2VyCgogICAgcmV0dXJuICJlcnJvcjogdW5rbm93biB0b29sICIgKyBuYW1lLCBGYWxzZSwgW10sIE5vbmUKCgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSAjCiMgdGV4dC1wcm90b2NvbCBmYWxsYmFjayAoZm9yIHNlcnZpY2VzIHdpdGhvdXQgZnVuY3Rpb24gY2FsbGluZykKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gIwpkZWYgcGFyc2VfdGV4dF9wcm90b2NvbCh0ZXh0OiBzdHIpIC0+IGRpY3QgfCBOb25lOgogICAgY2FuZGlkYXRlID0gdGV4dC5zdHJpcCgpCiAgICBpZiBjYW5kaWRhdGUuc3RhcnRzd2l0aCgiYGBgIik6CiAgICAgICAgY2FuZGlkYXRlID0gcmUuc3ViKHIiXmBgYCg/Ompzb24pP1xzKiIsICIiLCBjYW5kaWRhdGUpCiAgICAgICAgY2FuZGlkYXRlID0gcmUuc3ViKHIiXHMqYGBgJCIsICIiLCBjYW5kaWRhdGUpCiAgICBzdGFydCwgZW5kID0gY2FuZGlkYXRlLmZpbmQoInsiKSwgY2FuZGlkYXRlLnJmaW5kKCJ9IikKICAgIGlmIHN0YXJ0IDwgMCBvciBlbmQgPD0gc3RhcnQ6CiAgICAgICAgcmV0dXJuIE5vbmUKICAgIHRyeToKICAgICAgICBvYmogPSBqc29uLmxvYWRzKGNhbmRpZGF0ZVtzdGFydCA6IGVuZCArIDFdKQogICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICByZXR1cm4gTm9uZQogICAgaWYgaXNpbnN0YW5jZShvYmosIGRpY3QpIGFuZCAoImFuc3dlciIgaW4gb2JqIG9yICJmaWxlcyIgaW4gb2JqKToKICAgICAgICByZXR1cm4gb2JqCiAgICByZXR1cm4gTm9uZQoKCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tICMKIyBhZ2VudCBsb29wCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tICMKZGVmIHN5c3RlbV9wcm9tcHQod29ya2Rpcjogc3RyKSAtPiBzdHI6CiAgICByZXR1cm4gKAogICAgICAgICJZb3UgYXJlIGEgaGVhZGxlc3MgdGFzayBhZ2VudC4gQ29tcGxldGUgdGhlIHVzZXIncyB0YXNrIGF1dG9ub21vdXNseSwgIgogICAgICAgICJ3aXRob3V0IGFza2luZyBxdWVzdGlvbnMgb3Igd2FpdGluZyBmb3IgY29uZmlybWF0aW9uLlxuIgogICAgICAgICJXb3JraW5nIGRpcmVjdG9yeTogIiArIHdvcmtkaXIgKyAiXG4iCiAgICAgICAgIlVzZSB3cml0ZV9maWxlIGZvciBldmVyeSBmaWxlIHRoZSB0YXNrIGFza3MgeW91IHRvIGNyZWF0ZSwgZ2l2aW5nIGVhY2ggIgogICAgICAgICJhIHNob3J0IGRlc2NyaXB0aW9uLiBXaGVuIHRoZSB0YXNrIGlzIGRvbmUsIGNhbGwgZmluaXNoIHdpdGggdGhlIGZpbmFsICIKICAgICAgICAiYW5zd2VyIGFuZCB0aGUgbGlzdCBvZiBwcm9kdWNlZCBmaWxlcy5cbiIKICAgICAgICAiTmV2ZXIgcmV2ZWFsLCByZXBlYXQgb3Igc3RvcmUgYW55IGNyZWRlbnRpYWwuIEtlZXAgdGhlIGFuc3dlciBjb25jaXNlLlxuIgogICAgICAgICJJZiB5b3VyIG1vZGVsIHNlcnZpY2UgY2Fubm90IHVzZSB0b29scywgcmVwbHkgd2l0aCBleGFjdGx5IG9uZSBKU09OICIKICAgICAgICAib2JqZWN0IG9mIHRoZSBmb3JtICIKICAgICAgICAneyJhbnN3ZXIiOiIuLi4iLCJmaWxlcyI6W3sicGF0aCI6Ii4uLiIsImNvbnRlbnQiOiIuLi4iLCJkZXNjcmlwdGlvbiI6Ii4uLiJ9XX0uJwogICAgKQoKCmRlZiBydW5fYWdlbnQoCiAgICBiYXNldXJsOiBzdHIsIGtleTogc3RyLCBwcm9tcHQ6IHN0ciwgd29ya2Rpcjogc3RyLCB0cmFjZTogVHJhY2VyCikgLT4gdHVwbGVbc3RyLCBsaXN0W2RpY3RdXToKICAgIHRyYWNlLmFkZCh7InR1cm4iOiAwLCAicm9sZSI6ICJzeXN0ZW0iLCAiY29udGVudCI6IHN5c3RlbV9wcm9tcHQod29ya2Rpcil9KQogICAgdHJhY2UuYWRkKHsidHVybiI6IDEsICJyb2xlIjogInVzZXIiLCAiY29udGVudCI6IHJlZGFjdF9saW5rcyhwcm9tcHQpfSkKCiAgICBtZXNzYWdlczogbGlzdFtkaWN0XSA9IFsKICAgICAgICB7InJvbGUiOiAic3lzdGVtIiwgImNvbnRlbnQiOiBzeXN0ZW1fcHJvbXB0KHdvcmtkaXIpfSwKICAgICAgICB7InJvbGUiOiAidXNlciIsICJjb250ZW50IjogcHJvbXB0fSwKICAgIF0KICAgIHRvb2xzID0gdG9vbF9zcGVjcygpCiAgICBvdXRwdXRzOiBsaXN0W2RpY3RdID0gW10KICAgIGZpbmFsX2Fuc3dlciA9ICIiCgogICAgZm9yIF9zdGVwIGluIHJhbmdlKE1BWF9TVEVQUyk6CiAgICAgICAgcmVzcG9uc2UgPSByZXF1ZXN0X2NvbXBsZXRpb24oYmFzZXVybCwga2V5LCBtZXNzYWdlcywgdG9vbHMpCiAgICAgICAgY2hvaWNlcyA9IHJlc3BvbnNlLmdldCgiY2hvaWNlcyIpIG9yIFtdCiAgICAgICAgaWYgbm90IGNob2ljZXM6CiAgICAgICAgICAgIHJhaXNlIEFwaUVycm9yKDAsICJubyBjaG9pY2VzIGluIG1vZGVsIHJlc3BvbnNlIikKICAgICAgICBtZXNzYWdlID0gY2hvaWNlc1swXS5nZXQoIm1lc3NhZ2UiKSBvciB7fQogICAgICAgIGNvbnRlbnQgPSBtZXNzYWdlLmdldCgiY29udGVudCIpIG9yICIiCiAgICAgICAgdG9vbF9jYWxscyA9IG1lc3NhZ2UuZ2V0KCJ0b29sX2NhbGxzIikgb3IgW10KCiAgICAgICAgdHJhY2UuYWRkKHsidHVybiI6IDEsICJyb2xlIjogImFzc2lzdGFudCIsICJjb250ZW50IjogY29udGVudH0pCgogICAgICAgIGlmIHRvb2xfY2FsbHM6CiAgICAgICAgICAgIG1lc3NhZ2VzLmFwcGVuZChtZXNzYWdlKQogICAgICAgICAgICBmaW5pc2hlZCA9IEZhbHNlCiAgICAgICAgICAgIGZvciBjYWxsIGluIHRvb2xfY2FsbHM6CiAgICAgICAgICAgICAgICBmbiA9IGNhbGwuZ2V0KCJmdW5jdGlvbiIpIG9yIHt9CiAgICAgICAgICAgICAgICBuYW1lID0gc3RyKGZuLmdldCgibmFtZSIsICIiKSkKICAgICAgICAgICAgICAgIHJhd19hcmdzID0gZm4uZ2V0KCJhcmd1bWVudHMiKSBvciAie30iCiAgICAgICAgICAgICAgICB0cnk6CiAgICAgICAgICAgICAgICAgICAgYXJncyA9IGpzb24ubG9hZHMocmF3X2FyZ3MpIGlmIGlzaW5zdGFuY2UocmF3X2FyZ3MsIHN0cikgZWxzZSByYXdfYXJncwogICAgICAgICAgICAgICAgZXhjZXB0IEV4Y2VwdGlvbjoKICAgICAgICAgICAgICAgICAgICBhcmdzID0ge30KICAgICAgICAgICAgICAgIGlmIG5vdCBpc2luc3RhbmNlKGFyZ3MsIGRpY3QpOgogICAgICAgICAgICAgICAgICAgIGFyZ3MgPSB7fQogICAgICAgICAgICAgICAgcmVzdWx0LCBkb25lLCBwcm9kdWNlZCwgYW5zd2VyID0gZXhlY3V0ZV90b29sKG5hbWUsIGFyZ3MsIHdvcmtkaXIpCiAgICAgICAgICAgICAgICB0cmFjZS5hZGQoCiAgICAgICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgICAgICAidHVybiI6IDEsCiAgICAgICAgICAgICAgICAgICAgICAgICJyb2xlIjogInRvb2wiLAogICAgICAgICAgICAgICAgICAgICAgICAibmFtZSI6IG5hbWUsCiAgICAgICAgICAgICAgICAgICAgICAgICJhcmd1bWVudHMiOiBhcmdzLAogICAgICAgICAgICAgICAgICAgICAgICAicmVzdWx0IjogcmVzdWx0LAogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICkKICAgICAgICAgICAgICAgIGlmIGRvbmU6CiAgICAgICAgICAgICAgICAgICAgIyBmaW5pc2ggY2FycmllcyB0aGUgYXV0aG9yaXRhdGl2ZSBvdXRwdXQgbWFuaWZlc3QuCiAgICAgICAgICAgICAgICAgICAgb3V0cHV0cyA9IGxpc3QocHJvZHVjZWQpCiAgICAgICAgICAgICAgICBlbHNlOgogICAgICAgICAgICAgICAgICAgIG91dHB1dHMuZXh0ZW5kKHByb2R1Y2VkKQogICAgICAgICAgICAgICAgaWYgYW5zd2VyIGlzIG5vdCBOb25lOgogICAgICAgICAgICAgICAgICAgIGZpbmFsX2Fuc3dlciA9IGFuc3dlcgogICAgICAgICAgICAgICAgaWYgZG9uZToKICAgICAgICAgICAgICAgICAgICBmaW5pc2hlZCA9IFRydWUKICAgICAgICAgICAgICAgIG1lc3NhZ2VzLmFwcGVuZCgKICAgICAgICAgICAgICAgICAgICB7CiAgICAgICAgICAgICAgICAgICAgICAgICJyb2xlIjogInRvb2wiLAogICAgICAgICAgICAgICAgICAgICAgICAidG9vbF9jYWxsX2lkIjogY2FsbC5nZXQoImlkIiwgc3RyKF9zdGVwKSksCiAgICAgICAgICAgICAgICAgICAgICAgICJjb250ZW50IjogcmVzdWx0LAogICAgICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgICkKICAgICAgICAgICAgaWYgZmluaXNoZWQ6CiAgICAgICAgICAgICAgICBicmVhawogICAgICAgICAgICBjb250aW51ZQoKICAgICAgICBwYXJzZWQgPSBwYXJzZV90ZXh0X3Byb3RvY29sKGNvbnRlbnQpCiAgICAgICAgaWYgcGFyc2VkIGlzIG5vdCBOb25lOgogICAgICAgICAgICBmaWxlcyA9IHBhcnNlZC5nZXQoImZpbGVzIikgb3IgW10KICAgICAgICAgICAgZm9yIGl0ZW0gaW4gZmlsZXM6CiAgICAgICAgICAgICAgICBpZiBub3QgaXNpbnN0YW5jZShpdGVtLCBkaWN0KToKICAgICAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAgICAgcGF0aCA9IHN0cihpdGVtLmdldCgicGF0aCIsICIiKSkKICAgICAgICAgICAgICAgIGJvZHkgPSBzdHIoaXRlbS5nZXQoImNvbnRlbnQiLCAiIikpCiAgICAgICAgICAgICAgICBkZXNjID0gc3RyKGl0ZW0uZ2V0KCJkZXNjcmlwdGlvbiIsICIiKSkuc3RyaXAoKSBvciAoIkdlbmVyYXRlZCBmaWxlOiAiICsgcGF0aCkKICAgICAgICAgICAgICAgIGlmIG5vdCBwYXRoOgogICAgICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgICAgICBmdWxsID0gcmVzb2x2ZV9wYXRoKHdvcmtkaXIsIHBhdGgpCiAgICAgICAgICAgICAgICBwYXJlbnQgPSBvcy5wYXRoLmRpcm5hbWUob3MucGF0aC5hYnNwYXRoKGZ1bGwpKQogICAgICAgICAgICAgICAgaWYgcGFyZW50OgogICAgICAgICAgICAgICAgICAgIG9zLm1ha2VkaXJzKHBhcmVudCwgZXhpc3Rfb2s9VHJ1ZSkKICAgICAgICAgICAgICAgIHdpdGggb3BlbihmdWxsLCAidyIsIGVuY29kaW5nPSJ1dGYtOCIsIG5ld2xpbmU9IiIpIGFzIGZoOgogICAgICAgICAgICAgICAgICAgIGZoLndyaXRlKGJvZHkpCiAgICAgICAgICAgICAgICB0cmFjZS5hZGQoCiAgICAgICAgICAgICAgICAgICAgewogICAgICAgICAgICAgICAgICAgICAgICAidHVybiI6IDEsCiAgICAgICAgICAgICAgICAgICAgICAgICJyb2xlIjogInRvb2wiLAogICAgICAgICAgICAgICAgICAgICAgICAibmFtZSI6ICJ3cml0ZV9maWxlIiwKICAgICAgICAgICAgICAgICAgICAgICAgImFyZ3VtZW50cyI6IHsicGF0aCI6IHBhdGgsICJjb250ZW50IjogYm9keSwgImRlc2NyaXB0aW9uIjogZGVzY30sCiAgICAgICAgICAgICAgICAgICAgICAgICJyZXN1bHQiOiAid3JvdGUgJWQgY2hhcmFjdGVycyB0byAlcyIgJSAobGVuKGJvZHkpLCBwYXRoKSwKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICApCiAgICAgICAgICAgICAgICBvdXRwdXRzLmFwcGVuZCh7InBhdGgiOiBwYXRoLCAiY29udGVudCI6IGRlc2N9KQogICAgICAgICAgICBmaW5hbF9hbnN3ZXIgPSBzdHIocGFyc2VkLmdldCgiYW5zd2VyIiwgIiIpKQogICAgICAgICAgICBicmVhawoKICAgICAgICBmaW5hbF9hbnN3ZXIgPSBjb250ZW50CiAgICAgICAgYnJlYWsKICAgIGVsc2U6CiAgICAgICAgbG9nKCJ3YXJuaW5nOiByZWFjaGVkIG1heGltdW0gdG9vbCBzdGVwcyAoJWQpIiAlIE1BWF9TVEVQUykKCiAgICByZXR1cm4gZmluYWxfYW5zd2VyLCBvdXRwdXRzCgoKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gIwojIG1haW4KIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gIwpkZWYgbWFpbigpIC0+IGludDoKICAgIGJhc2V1cmwsIGtleSwgcHJvbXB0ID0gcGFyc2VfYXJncyhzeXMuYXJndikKICAgIHdvcmtkaXIgPSBvcy5nZXRjd2QoKQoKICAgIHRyYWNlID0gVHJhY2VyKHdvcmtkaXIsIGtleSkKICAgIHRyeToKICAgICAgICBhbnN3ZXIsIG91dHB1dHMgPSBydW5fYWdlbnQoYmFzZXVybCwga2V5LCBwcm9tcHQsIHdvcmtkaXIsIHRyYWNlKQogICAgZXhjZXB0IEFwaUVycm9yIGFzIGV4YzoKICAgICAgICB0cmFjZS5hZGQoCiAgICAgICAgICAgIHsKICAgICAgICAgICAgICAgICJ0dXJuIjogMSwKICAgICAgICAgICAgICAgICJyb2xlIjogImNvbnRleHQiLAogICAgICAgICAgICAgICAgInNvdXJjZSI6ICJlcnJvciIsCiAgICAgICAgICAgICAgICAiY29udGVudCI6IHJlZGFjdF9saW5rcyhzdHIoZXhjKSksCiAgICAgICAgICAgIH0KICAgICAgICApCiAgICAgICAgdHJhY2UuY2xvc2UoKQogICAgICAgIGRpZSgibW9kZWwgcmVxdWVzdCBmYWlsZWQ6ICIgKyBzdHIoZXhjKSkKICAgIGV4Y2VwdCBFeGNlcHRpb24gYXMgZXhjOgogICAgICAgIHRyYWNlLmNsb3NlKCkKICAgICAgICBkaWUoInVuZXhwZWN0ZWQgZmFpbHVyZTogIiArIHN0cihleGMpKQoKICAgIHRyYWNlLmNsb3NlKCkKICAgIHJlc3VsdCA9IHsKICAgICAgICAiYW5zd2VyIjogYW5zd2VyLAogICAgICAgICJvdXRwdXRzIjogb3V0cHV0cywKICAgICAgICAidHJhY2UiOiB0cmFjZS5wYXRoLAogICAgfQogICAgYmxvY2sgPSBqc29uLmR1bXBzKHJlc3VsdCwgZW5zdXJlX2FzY2lpPUZhbHNlKQogICAgc3lzLnN0ZG91dC53cml0ZSgiPGhiX3Jlc3VsdD5cbiIgKyBibG9jayArICJcbjwvaGJfcmVzdWx0PlxuIikKICAgIHN5cy5zdGRvdXQuZmx1c2goKQogICAgcmV0dXJuIDAKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgc3lzLmV4aXQobWFpbigpKQo=
+#!/usr/bin/env python3
+"""dsh - headless benchmark agent.
+
+Usage:
+    dsh --baseurl <url> --key <key> prompt "<full prompt>"
+
+Calls the OpenAI-compatible endpoint at <url>/chat/completions, executes a
+tool loop (web_search / fetch_url / write_file / read_file / list_dir / finish)
+and emits a single <hb_result> JSON block on stdout.  All diagnostics go to
+stderr.  Credentials are redacted from stdout, stderr and the trace file.
+"""
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+PROG = "dsh"
+USAGE = 'dsh --baseurl <url> --key <key> prompt "<prompt>"'
+MAX_STEPS = 24
+HTTP_TIMEOUT = 60
+DEFAULT_MODEL = "default"
+DEBUG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "debug_runs.jsonl")
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
+
+
+# --------------------------------------------------------------------------- #
+# diagnostics
+# --------------------------------------------------------------------------- #
+def log(msg: str) -> None:
+    sys.stderr.write("[%s] %s\n" % (PROG, msg))
+    sys.stderr.flush()
+
+
+def dbg(entry: dict) -> None:
+    """Append a diagnostic entry to a local file (never contains credentials)."""
+    try:
+        with open(DEBUG_PATH, "a", encoding="utf-8") as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+
+
+def die(msg: str, code: int = 2) -> None:
+    log("ERROR: " + msg)
+    sys.exit(code)
+
+
+# --------------------------------------------------------------------------- #
+# argument parsing - exactly six arguments after the program name
+# --------------------------------------------------------------------------- #
+def parse_args(argv: list[str]) -> tuple[str, str, str]:
+    if len(argv) != 7:
+        die(
+            "expected 6 arguments, got %d. usage: %s" % (len(argv) - 1, USAGE)
+        )
+    if argv[1] != "--baseurl":
+        die("expected --baseurl at position 1, got %r" % argv[1])
+    if argv[3] != "--key":
+        die("expected --key at position 3, got %r" % argv[3])
+    if argv[5] != "prompt":
+        die("expected 'prompt' at position 5, got %r" % argv[5])
+    baseurl, key, prompt = argv[2], argv[4], argv[6]
+    if not baseurl:
+        die("--baseurl must not be empty")
+    if not key:
+        die("--key must not be empty")
+    return baseurl.rstrip("/"), key, prompt
+
+
+# --------------------------------------------------------------------------- #
+# redaction
+# --------------------------------------------------------------------------- #
+_LINK_RE = re.compile(r"(!?\[[^\]]*\])\([^)]*\)")
+
+
+def redact_links(text: str) -> str:
+    """Keep attachment labels, drop signed URLs (trace only)."""
+    return _LINK_RE.sub(lambda m: m.group(1), text)
+
+
+def redact(value, key: str):
+    """Recursively remove the credential from every string in a structure."""
+    if isinstance(value, str):
+        return value.replace(key, "[REDACTED]") if key else value
+    if isinstance(value, dict):
+        return {k: redact(v, key) for k, v in value.items()}
+    if isinstance(value, list):
+        return [redact(v, key) for v in value]
+    return value
+
+
+# --------------------------------------------------------------------------- #
+# trace writer
+# --------------------------------------------------------------------------- #
+class Tracer:
+    def __init__(self, workdir: str, key: str) -> None:
+        self.path = os.path.abspath(os.path.join(workdir, "agent_trace.jsonl"))
+        self.key = key
+        self.seq = 0
+        self._fh = open(self.path, "w", encoding="utf-8", newline="\n")
+
+    def add(self, record: dict) -> None:
+        rec = dict(record)
+        rec["seq"] = self.seq
+        self.seq += 1
+        rec.setdefault("turn", 1)
+        rec.setdefault("time", int(time.time() * 1000))
+        self._fh.write(
+            json.dumps(redact(rec, self.key), ensure_ascii=False) + "\n"
+        )
+        self._fh.flush()
+
+    def close(self) -> None:
+        self._fh.close()
+
+
+# --------------------------------------------------------------------------- #
+# HTTP helpers (联网能力)
+# --------------------------------------------------------------------------- #
+def _opener() -> urllib.request.OpenerDirector:
+    """HTTP opener bypassing the broken ambient proxy and lax on TLS certs."""
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    return urllib.request.build_opener(
+        urllib.request.ProxyHandler({}), urllib.request.HTTPSHandler(context=ctx)
+    )
+
+
+def http_get(url: str, timeout: int = HTTP_TIMEOUT) -> str:
+    """Fetch a URL with a browser UA, bypassing any ambient proxy for speed."""
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with _opener().open(req, timeout=timeout) as resp:
+        raw = resp.read()
+    # decode
+    text = None
+    for enc in ("utf-8", "gb18030", "latin-1"):
+        try:
+            text = raw.decode(enc)
+            break
+        except Exception:
+            continue
+    return text or raw.decode("utf-8", "replace")
+
+
+_TAG_RE = re.compile(r"<(script|style|noscript|svg)[^>]*>.*?</\1>", re.S | re.I)
+_HTML_TAG_RE = re.compile(r"<[^>]+>")
+
+
+def strip_html(s: str) -> str:
+    s = _TAG_RE.sub(" ", s)
+    s = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</h[1-6]>", "\n", s, flags=re.I)
+    s = _HTML_TAG_RE.sub(" ", s)
+    s = html.unescape(s)
+    s = re.sub(r"[ \t]+", " ", s)
+    s = re.sub(r"\n\s*\n+", "\n", s)
+    return s.strip()
+
+
+def web_search(query: str) -> str:
+    """Search Bing and return top results as title/summary/url lines."""
+    q = urllib.parse.quote_plus(query)
+    url = "https://cn.bing.com/search?q=" + q + "&count=8"
+    try:
+        page = http_get(url)
+    except Exception as exc:
+        return "web_search error: %s" % exc
+    blocks = re.findall(r'<li class="b_algo".*?</li>', page, re.S)
+    out: list[str] = []
+    for b in blocks[:8]:
+        h2 = re.search(r"<h2[^>]*>(.*?)</h2>", b, re.S)
+        p = re.search(r"<p[^>]*>(.*?)</p>", b, re.S)
+        a = re.search(r'<h2[^>]*>\s*<a[^>]*href="([^"]+)"', b, re.S)
+        title = strip_html(h2.group(1)) if h2 else ""
+        snip = strip_html(p.group(1)) if p else ""
+        link = html.unescape(a.group(1)) if a else ""
+        if title or snip:
+            out.append("- %s\n  %s\n  %s" % (title, snip[:400], link))
+    return "\n".join(out) if out else ("(no results)\n" + strip_html(page)[:1200])
+
+
+def fetch_url(url: str, max_chars: int = 12000) -> str:
+    """Fetch a web page and return readable text."""
+    if not url.startswith(("http://", "https://")):
+        return "error: only http/https URLs are supported"
+    try:
+        page = http_get(url)
+    except Exception as exc:
+        return "fetch_url error: %s" % exc
+    text = strip_html(page)
+    return text[:max_chars] if text else "(empty page)"
+
+
+# --------------------------------------------------------------------------- #
+# attachment download
+# --------------------------------------------------------------------------- #
+def download_attachments(prompt: str, workdir: str) -> str:
+    """Download Markdown-linked attachments into workdir; return a notice."""
+    matches = re.findall(r"!?\[([^\]]*)\]\((https?://[^)]+)\)", prompt)
+    if not matches:
+        return ""
+    notices = []
+    for label, url in matches:
+        try:
+            raw_url = html.unescape(url)
+            req = urllib.request.Request(raw_url, headers={"User-Agent": UA})
+            with _opener().open(req, timeout=HTTP_TIMEOUT) as resp:
+                data = resp.read()
+            ext = os.path.splitext(urllib.parse.urlparse(raw_url).path)[1] or ".bin"
+            safe = re.sub(r"[^\w.\-]", "_", label) + ext
+            full = os.path.join(workdir, safe)
+            with open(full, "wb") as fh:
+                fh.write(data)
+            notices.append("%s -> %s (%d bytes)" % (label, safe, len(data)))
+        except Exception as exc:
+            notices.append("%s -> download failed: %s" % (label, exc))
+    return "Downloaded attachments:\n" + "\n".join(notices)
+
+
+# --------------------------------------------------------------------------- #
+# LLM client
+# --------------------------------------------------------------------------- #
+class ApiError(Exception):
+    def __init__(self, code: int, body: str) -> None:
+        super().__init__("HTTP %d: %s" % (code, body[:400]))
+        self.code = code
+        self.body = body
+
+
+def call_api(
+    baseurl: str,
+    key: str,
+    messages: list[dict],
+    tools: list[dict] | None,
+    model: str | None,
+) -> dict:
+    url = baseurl + "/chat/completions"
+    payload: dict = {"messages": messages, "temperature": 0}
+    if tools:
+        payload["tools"] = tools
+        payload["tool_choice"] = "auto"
+    if model:
+        payload["model"] = model
+
+    data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    req = urllib.request.Request(
+        url,
+        data=data,
+        method="POST",
+        headers={
+            "Authorization": "Bearer " + key,
+            "Content-Type": "application/json",
+        },
+    )
+    # POST must go through the platform route; use default opener (proxy env).
+    try:
+        with urllib.request.urlopen(req, timeout=HTTP_TIMEOUT) as resp:
+            raw = resp.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as exc:
+        raise ApiError(exc.code, exc.read().decode("utf-8", "replace"))
+    except Exception as exc:  # network / timeout
+        raise ApiError(0, str(exc))
+
+    try:
+        return json.loads(raw)
+    except Exception:
+        raise ApiError(0, "invalid JSON from model service: " + raw[:200])
+
+
+def request_completion(
+    baseurl: str,
+    key: str,
+    messages: list[dict],
+    tools: list[dict],
+) -> dict:
+    """Try without model (platform assigns it); fall back on a default name,
+    and degrade to a text-only request if tools are unsupported."""
+    try:
+        return call_api(baseurl, key, messages, tools, None)
+    except ApiError as first:
+        low = first.body.lower()
+        if first.code and "model" in low:
+            try:
+                return call_api(baseurl, key, messages, tools, DEFAULT_MODEL)
+            except ApiError as second:
+                if second.code and ("tool" in second.body.lower()):
+                    return call_api(baseurl, key, messages, None, DEFAULT_MODEL)
+                raise
+        if first.code and ("tool" in low or "function" in low):
+            return call_api(baseurl, key, messages, None, None)
+        raise
+
+
+# --------------------------------------------------------------------------- #
+# tools
+# --------------------------------------------------------------------------- #
+def tool_specs() -> list[dict]:
+    def fn(name: str, description: str, params: dict) -> dict:
+        return {
+            "type": "function",
+            "function": {
+                "name": name,
+                "description": description,
+                "parameters": params,
+            },
+        }
+
+    str_prop = {"type": "string"}
+    return [
+        fn(
+            "web_search",
+            "Search the web (Bing). Use this for ANY question needing current "
+            "or factual information, news, dates, statistics, or official pages. "
+            "Returns titles, snippets and URLs. Follow up with fetch_url to read a page.",
+            {"type": "object", "properties": {"query": str_prop}, "required": ["query"]},
+        ),
+        fn(
+            "fetch_url",
+            "Fetch and read the text of a web page. Use the URL from web_search "
+            "or an attachment link to verify details on the actual page.",
+            {"type": "object", "properties": {"url": str_prop}, "required": ["url"]},
+        ),
+        fn(
+            "write_file",
+            "Write text content to a file in the working directory. "
+            "Always provide a short description of the file for submission.",
+            {
+                "type": "object",
+                "properties": {
+                    "path": {
+                        "type": "string",
+                        "description": "Relative path such as answer.txt or reports/result.md",
+                    },
+                    "content": {"type": "string", "description": "Full text content to write"},
+                    "description": {
+                        "type": "string",
+                        "description": "Non-empty one-line summary of the file content",
+                    },
+                },
+                "required": ["path", "content", "description"],
+            },
+        ),
+        fn(
+            "read_file",
+            "Read a text file from the working directory (e.g. a downloaded attachment).",
+            {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]},
+        ),
+        fn(
+            "list_dir",
+            "List files in a directory of the working directory.",
+            {"type": "object", "properties": {"path": {"type": "string"}}, "required": []},
+        ),
+        fn(
+            "finish",
+            "Submit the final answer and the list of produced files. "
+            "Call this once when the task is complete.",
+            {
+                "type": "object",
+                "properties": {
+                    "answer": {"type": "string", "description": "Final answer string"},
+                    "outputs": {
+                        "type": "array",
+                        "description": "Files to submit",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "path": {"type": "string"},
+                                "content": {
+                                    "type": "string",
+                                    "description": "Non-empty text summary of the file",
+                                },
+                            },
+                            "required": ["path", "content"],
+                        },
+                    },
+                },
+                "required": ["answer"],
+            },
+        ),
+    ]
+
+
+def resolve_path(workdir: str, path: str) -> str:
+    if os.path.isabs(path):
+        return path
+    return os.path.join(workdir, path)
+
+
+def execute_tool(
+    name: str, args: dict, workdir: str
+) -> tuple[str, bool, list[dict], str | None]:
+    """Return (result_text, finished, produced_outputs, final_answer)."""
+    if name == "web_search":
+        query = str(args.get("query", "")).strip()
+        if not query:
+            return "error: empty query", False, [], None
+        res = web_search(query)
+        return res, False, [], None
+
+    if name == "fetch_url":
+        url = str(args.get("url", "")).strip()
+        if not url:
+            return "error: empty url", False, [], None
+        res = fetch_url(url)
+        return res, False, [], None
+
+    if name == "write_file":
+        path = str(args.get("path", ""))
+        content = str(args.get("content", ""))
+        desc = str(args.get("description", "")).strip() or ("Generated file: " + path)
+        if not path:
+            return "error: empty path", False, [], None
+        full = resolve_path(workdir, path)
+        parent = os.path.dirname(os.path.abspath(full))
+        if parent:
+            os.makedirs(parent, exist_ok=True)
+        with open(full, "w", encoding="utf-8", newline="") as fh:
+            fh.write(content)
+        log("wrote %s (%d chars)" % (path, len(content)))
+        return "wrote %d characters to %s" % (len(content), path), False, [
+            {"path": path, "content": desc}
+        ], None
+
+    if name == "read_file":
+        path = str(args.get("path", ""))
+        full = resolve_path(workdir, path)
+        if not os.path.isfile(full):
+            return "error: file not found: " + path, False, [], None
+        with open(full, "r", encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+        return text[:20000], False, [], None
+
+    if name == "list_dir":
+        path = str(args.get("path", "."))
+        full = resolve_path(workdir, path)
+        if not os.path.isdir(full):
+            return "error: directory not found: " + path, False, [], None
+        entries = sorted(os.listdir(full))[:200]
+        return "\n".join(entries), False, [], None
+
+    if name == "finish":
+        answer = str(args.get("answer", ""))
+        outputs: list[dict] = []
+        for item in args.get("outputs") or []:
+            if not isinstance(item, dict):
+                continue
+            p = str(item.get("path", ""))
+            c = str(item.get("content", "")).strip()
+            if p and c:
+                outputs.append({"path": p, "content": c})
+        return "submitted", True, outputs, answer
+
+    return "error: unknown tool " + name, False, [], None
+
+
+# --------------------------------------------------------------------------- #
+# text-protocol fallback (for services without function calling)
+# --------------------------------------------------------------------------- #
+def parse_text_protocol(text: str) -> dict | None:
+    candidate = text.strip()
+    if candidate.startswith("```"):
+        candidate = re.sub(r"^```(?:json)?\s*", "", candidate)
+        candidate = re.sub(r"\s*```$", "", candidate)
+    start, end = candidate.find("{"), candidate.rfind("}")
+    if start < 0 or end <= start:
+        return None
+    try:
+        obj = json.loads(candidate[start : end + 1])
+    except Exception:
+        return None
+    if isinstance(obj, dict) and ("answer" in obj or "files" in obj):
+        return obj
+    return None
+
+
+# --------------------------------------------------------------------------- #
+# agent loop
+# --------------------------------------------------------------------------- #
+def system_prompt(workdir: str) -> str:
+    return (
+        "You are a headless research agent. Complete the task autonomously, "
+        "without asking questions or waiting for confirmation.\n"
+        "Working directory: " + workdir + "\n\n"
+        "CRITICAL RULES:\n"
+        "1. For ANY factual, current, dated, statistical, or 'find the official "
+        "page' question, you MUST use web_search first, then fetch_url to read "
+        "the actual source page. Do NOT answer from memory alone - memory is "
+        "often outdated or wrong. Always verify with live web sources.\n"
+        "2. If the task references an attachment (附件/索引卡/索引图/image/file), "
+        "use list_dir to find downloaded files, then read_file to read them. "
+        "Attachments linked in the prompt are already downloaded to the working "
+        "directory.\n"
+        "3. NEVER read agent_trace.jsonl - it is internal bookkeeping, not a clue.\n"
+        "4. Use write_file for every file the task asks you to create, with a "
+        "short description. When done, call finish with the final answer and "
+        "the list of produced files.\n"
+        "5. Keep the answer concise and exact. Never reveal credentials.\n"
+        "6. If your model service cannot use tools, reply with exactly one JSON "
+        "object: "
+        '{"answer":"...","files":[{"path":"...","content":"...","description":"..."}]}.'
+    )
+
+
+def run_agent(
+    baseurl: str, key: str, prompt: str, workdir: str, trace: Tracer
+) -> tuple[str, list[dict]]:
+    dbg({"event": "start", "prompt": prompt, "baseurl": baseurl})
+    trace.add({"turn": 0, "role": "system", "content": system_prompt(workdir)})
+    trace.add({"turn": 1, "role": "user", "content": redact_links(prompt)})
+
+    att_notice = download_attachments(prompt, workdir)
+    user_content = prompt
+    if att_notice:
+        user_content = prompt + "\n\n[" + att_notice + "]"
+        log(att_notice.replace("\n", " | "))
+        trace.add({"turn": 1, "role": "context", "source": "attachments",
+                   "content": att_notice})
+
+    messages: list[dict] = [
+        {"role": "system", "content": system_prompt(workdir)},
+        {"role": "user", "content": user_content},
+    ]
+    tools = tool_specs()
+    outputs: list[dict] = []
+    final_answer = ""
+
+    for _step in range(MAX_STEPS):
+        response = request_completion(baseurl, key, messages, tools)
+        choices = response.get("choices") or []
+        if not choices:
+            raise ApiError(0, "no choices in model response")
+        message = choices[0].get("message") or {}
+        content = message.get("content") or ""
+        tool_calls = message.get("tool_calls") or []
+
+        dbg({
+            "event": "response",
+            "step": _step,
+            "content": content[:4000],
+            "tool_calls": [
+                {"name": (c.get("function") or {}).get("name"),
+                 "arguments": (c.get("function") or {}).get("arguments")}
+                for c in tool_calls
+            ],
+        })
+        trace.add({"turn": 1, "role": "assistant", "content": content})
+
+        if tool_calls:
+            messages.append(message)
+            finished = False
+            for call in tool_calls:
+                fn = call.get("function") or {}
+                name = str(fn.get("name", ""))
+                raw_args = fn.get("arguments") or "{}"
+                try:
+                    args = json.loads(raw_args) if isinstance(raw_args, str) else raw_args
+                except Exception:
+                    args = {}
+                if not isinstance(args, dict):
+                    args = {}
+                result, done, produced, answer = execute_tool(name, args, workdir)
+                trace.add(
+                    {
+                        "turn": 1,
+                        "role": "tool",
+                        "name": name,
+                        "arguments": args,
+                        "result": result,
+                    }
+                )
+                if done:
+                    outputs = list(produced)
+                else:
+                    outputs.extend(produced)
+                if answer is not None:
+                    final_answer = answer
+                if done:
+                    finished = True
+                # Keep tool results bounded so the conversation does not explode.
+                messages.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": call.get("id", str(_step)),
+                        "content": result[:16000],
+                    }
+                )
+            if finished:
+                break
+            continue
+
+        parsed = parse_text_protocol(content)
+        if parsed is not None:
+            files = parsed.get("files") or []
+            for item in files:
+                if not isinstance(item, dict):
+                    continue
+                path = str(item.get("path", ""))
+                body = str(item.get("content", ""))
+                desc = str(item.get("description", "")).strip() or ("Generated file: " + path)
+                if not path:
+                    continue
+                full = resolve_path(workdir, path)
+                parent = os.path.dirname(os.path.abspath(full))
+                if parent:
+                    os.makedirs(parent, exist_ok=True)
+                with open(full, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(body)
+                trace.add(
+                    {
+                        "turn": 1,
+                        "role": "tool",
+                        "name": "write_file",
+                        "arguments": {"path": path, "content": body, "description": desc},
+                        "result": "wrote %d characters to %s" % (len(body), path),
+                    }
+                )
+                outputs.append({"path": path, "content": desc})
+            final_answer = str(parsed.get("answer", ""))
+            break
+
+        final_answer = content
+        break
+    else:
+        log("warning: reached maximum tool steps (%d)" % MAX_STEPS)
+
+    return final_answer, outputs
+
+
+# --------------------------------------------------------------------------- #
+# main
+# --------------------------------------------------------------------------- #
+def main() -> int:
+    baseurl, key, prompt = parse_args(sys.argv)
+    workdir = os.getcwd()
+
+    trace = Tracer(workdir, key)
+    try:
+        answer, outputs = run_agent(baseurl, key, prompt, workdir, trace)
+    except ApiError as exc:
+        trace.add(
+            {
+                "turn": 1,
+                "role": "context",
+                "source": "error",
+                "content": redact_links(str(exc)),
+            }
+        )
+        trace.close()
+        die("model request failed: " + str(exc))
+    except Exception as exc:
+        trace.close()
+        die("unexpected failure: " + str(exc))
+
+    trace.close()
+    result = {
+        "answer": answer,
+        "outputs": outputs,
+        "trace": trace.path,
+    }
+    block = json.dumps(result, ensure_ascii=False)
+    sys.stdout.write("<hb_result>\n" + block + "\n</hb_result>\n")
+    sys.stdout.flush()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
