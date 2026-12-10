@@ -25,7 +25,7 @@ import urllib.request
 
 PROG = "dsh"
 USAGE = 'dsh --baseurl <url> --key <key> prompt "<prompt>"'
-MAX_STEPS = 10
+MAX_STEPS = 7
 HTTP_TIMEOUT = 45          # model API call timeout
 NET_TIMEOUT = 12           # web_search / fetch_url / attachment timeout
 DEFAULT_MODEL = "default"
@@ -433,6 +433,8 @@ def execute_tool(
 
     if name == "read_file":
         path = str(args.get("path", ""))
+        if "trace" in path.lower() or path.lower().endswith(".jsonl"):
+            return "error: internal file, not a task clue", False, [], None
         full = resolve_path(workdir, path)
         if not os.path.isfile(full):
             return "error: file not found: " + path, False, [], None
@@ -534,6 +536,8 @@ def run_agent(
     tools = tool_specs()
     outputs: list[dict] = []
     final_answer = ""
+    net_calls = 0          # count of web_search / fetch_url calls so far
+    NET_BUDGET = 4         # after this many, force the model to submit
 
     for _step in range(MAX_STEPS):
         response = request_completion(baseurl, key, messages, tools)
@@ -575,14 +579,29 @@ def run_agent(
                     args = {}
                 parsed_calls.append((call, name, args))
 
+            # Once the web budget is spent, refuse further network calls so the
+            # run cannot time out: only finish / write_file are still allowed.
+            budget_spent = net_calls >= NET_BUDGET
+            if budget_spent:
+                log("web budget spent; blocking further network tools")
+
+            def run_one(name: str, args: dict):
+                if budget_spent and name in ("web_search", "fetch_url", "list_dir", "read_file"):
+                    return (
+                        "error: research budget exhausted. Use the information "
+                        "already gathered and call finish now.",
+                        False, [], None,
+                    )
+                return execute_tool(name, args, workdir)
+
             if len(parsed_calls) == 1:
-                results = [execute_tool(parsed_calls[0][1], parsed_calls[0][2], workdir)]
+                results = [run_one(parsed_calls[0][1], parsed_calls[0][2])]
             else:
                 with concurrent.futures.ThreadPoolExecutor(
                     max_workers=min(len(parsed_calls), 4)
                 ) as pool:
                     futures = [
-                        pool.submit(execute_tool, name, args, workdir)
+                        pool.submit(run_one, name, args)
                         for _call, name, args in parsed_calls
                     ]
                     results = [f.result() for f in futures]
@@ -590,6 +609,8 @@ def run_agent(
             for (call, name, args), (result, done, produced, answer) in zip(
                 parsed_calls, results
             ):
+                if name in ("web_search", "fetch_url"):
+                    net_calls += 1
                 trace.add(
                     {
                         "turn": 1,
@@ -617,14 +638,17 @@ def run_agent(
                 )
             if finished:
                 break
-            # Nearing the step budget: force the model to submit what it has.
-            if _step >= MAX_STEPS - 3:
+            # Enough evidence gathered, or running out of time: force submit.
+            if net_calls >= NET_BUDGET or _step >= MAX_STEPS - 3:
+                log("forcing finish: net_calls=%d step=%d" % (net_calls, _step))
                 messages.append(
                     {
                         "role": "user",
                         "content": (
-                            "TIME LIMIT: submit now. Call finish immediately with "
-                            "your best answer from the information gathered so far."
+                            "You now have enough information. STOP searching and "
+                            "call finish IMMEDIATELY with your best answer from the "
+                            "pages already read. Do not make any more tool calls "
+                            "except finish."
                         ),
                     }
                 )
