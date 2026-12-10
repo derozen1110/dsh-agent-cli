@@ -1,1 +1,6 @@
-X19weWNhY2hlX18vDQoqLnB5Yw0KLnZlbnYvDQouZW52
+__pycache__/
+*.pyc
+.venv/
+.env
+debug_runs.jsonl
+bing_probe.html
