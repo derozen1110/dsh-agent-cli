@@ -11,6 +11,7 @@ stderr.  Credentials are redacted from stdout, stderr and the trace file.
 """
 from __future__ import annotations
 
+import concurrent.futures
 import html
 import json
 import os
@@ -24,8 +25,9 @@ import urllib.request
 
 PROG = "dsh"
 USAGE = 'dsh --baseurl <url> --key <key> prompt "<prompt>"'
-MAX_STEPS = 24
-HTTP_TIMEOUT = 60
+MAX_STEPS = 10
+HTTP_TIMEOUT = 45          # model API call timeout
+NET_TIMEOUT = 12           # web_search / fetch_url / attachment timeout
 DEFAULT_MODEL = "default"
 DEBUG_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "debug_runs.jsonl")
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36"
@@ -135,7 +137,7 @@ def _opener() -> urllib.request.OpenerDirector:
     )
 
 
-def http_get(url: str, timeout: int = HTTP_TIMEOUT) -> str:
+def http_get(url: str, timeout: int = NET_TIMEOUT) -> str:
     """Fetch a URL with a browser UA, bypassing any ambient proxy for speed."""
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with _opener().open(req, timeout=timeout) as resp:
@@ -212,7 +214,7 @@ def download_attachments(prompt: str, workdir: str) -> str:
         try:
             raw_url = html.unescape(url)
             req = urllib.request.Request(raw_url, headers={"User-Agent": UA})
-            with _opener().open(req, timeout=HTTP_TIMEOUT) as resp:
+            with _opener().open(req, timeout=NET_TIMEOUT) as resp:
                 data = resp.read()
             ext = os.path.splitext(urllib.parse.urlparse(raw_url).path)[1] or ".bin"
             safe = re.sub(r"[^\w.\-]", "_", label) + ext
@@ -490,20 +492,21 @@ def system_prompt(workdir: str) -> str:
         "without asking questions or waiting for confirmation.\n"
         "Working directory: " + workdir + "\n\n"
         "CRITICAL RULES:\n"
-        "1. For ANY factual, current, dated, statistical, or 'find the official "
-        "page' question, you MUST use web_search first, then fetch_url to read "
-        "the actual source page. Do NOT answer from memory alone - memory is "
-        "often outdated or wrong. Always verify with live web sources.\n"
-        "2. If the task references an attachment (附件/索引卡/索引图/image/file), "
-        "use list_dir to find downloaded files, then read_file to read them. "
-        "Attachments linked in the prompt are already downloaded to the working "
-        "directory.\n"
-        "3. NEVER read agent_trace.jsonl - it is internal bookkeeping, not a clue.\n"
-        "4. Use write_file for every file the task asks you to create, with a "
+        "1. EFFICIENCY: You have a strict time budget. Solve the task in AT MOST "
+        "3 tool-calling rounds, then call finish. Issue only ONE or TWO tool "
+        "calls per round, never more. Never repeat the same search or call.\n"
+        "2. For factual/current/dated/official-page questions: call web_search "
+        "with ONE well-crafted query, then fetch_url on the single most relevant "
+        "result. Do NOT answer purely from memory. Two rounds are usually enough.\n"
+        "3. If the task references an attachment (附件/索引卡/索引图/image/file): "
+        "call list_dir ONCE to find downloaded files; if none are useful, switch "
+        "immediately to web_search - do NOT call list_dir again.\n"
+        "4. NEVER read agent_trace.jsonl - it is internal bookkeeping, not a clue.\n"
+        "5. Use write_file for every file the task asks you to create, with a "
         "short description. When done, call finish with the final answer and "
         "the list of produced files.\n"
-        "5. Keep the answer concise and exact. Never reveal credentials.\n"
-        "6. If your model service cannot use tools, reply with exactly one JSON "
+        "6. Keep the answer concise and exact. Never reveal credentials.\n"
+        "7. If your model service cannot use tools, reply with exactly one JSON "
         "object: "
         '{"answer":"...","files":[{"path":"...","content":"...","description":"..."}]}.'
     )
@@ -556,6 +559,10 @@ def run_agent(
         if tool_calls:
             messages.append(message)
             finished = False
+
+            # Parse all calls first, then execute in parallel: each network tool
+            # call can take seconds, and models often emit 2 calls per round.
+            parsed_calls = []
             for call in tool_calls:
                 fn = call.get("function") or {}
                 name = str(fn.get("name", ""))
@@ -566,7 +573,23 @@ def run_agent(
                     args = {}
                 if not isinstance(args, dict):
                     args = {}
-                result, done, produced, answer = execute_tool(name, args, workdir)
+                parsed_calls.append((call, name, args))
+
+            if len(parsed_calls) == 1:
+                results = [execute_tool(parsed_calls[0][1], parsed_calls[0][2], workdir)]
+            else:
+                with concurrent.futures.ThreadPoolExecutor(
+                    max_workers=min(len(parsed_calls), 4)
+                ) as pool:
+                    futures = [
+                        pool.submit(execute_tool, name, args, workdir)
+                        for _call, name, args in parsed_calls
+                    ]
+                    results = [f.result() for f in futures]
+
+            for (call, name, args), (result, done, produced, answer) in zip(
+                parsed_calls, results
+            ):
                 trace.add(
                     {
                         "turn": 1,
@@ -594,6 +617,17 @@ def run_agent(
                 )
             if finished:
                 break
+            # Nearing the step budget: force the model to submit what it has.
+            if _step >= MAX_STEPS - 3:
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            "TIME LIMIT: submit now. Call finish immediately with "
+                            "your best answer from the information gathered so far."
+                        ),
+                    }
+                )
             continue
 
         parsed = parse_text_protocol(content)
