@@ -168,13 +168,41 @@ def strip_html(s: str) -> str:
 
 
 def web_search(query: str) -> str:
-    """Search Bing and return top results as title/summary/url lines."""
-    q = urllib.parse.quote_plus(query)
-    url = "https://cn.bing.com/search?q=" + q + "&count=8"
-    try:
-        page = http_get(url)
-    except Exception as exc:
-        return "web_search error: %s" % exc
+    """Search Bing and return top results as title/summary/url lines.
+
+    Bing splits uncommon CJK terms into single characters, so quoted exact
+    phrases are tried automatically for Chinese queries.
+    """
+    search_q = query.strip()
+    # Bing splits uncommon CJK terms into single characters and returns junk
+    # (e.g. "赵泠" -> 赵 character encyclopedia). For Chinese queries, extract
+    # the leading CJK entity and search it in quotes; that reliably surfaces
+    # the right pages. Keep the full query as a secondary attempt.
+    queries = [search_q]
+    has_cjk = any("\u4e00" <= ch <= "\u9fff" for ch in search_q)
+    if has_cjk and '"' not in search_q:
+        m = re.match(r"([\u4e00-\u9fff]{2,8})", search_q)
+        if m:
+            queries = ['"' + m.group(1) + '"', search_q]
+
+    page = ""
+    for attempt_q in queries:
+        q = urllib.parse.quote_plus(attempt_q)
+        url = "https://cn.bing.com/search?q=" + q + "&count=8"
+        try:
+            candidate = http_get(url)
+        except Exception as exc:
+            if not page:
+                return "web_search error: %s" % exc
+            continue
+        # Accept this result set if it looks on-topic for the CJK entity.
+        if not has_cjk or m is None or m.group(1) in candidate:
+            page = candidate
+            break
+        if not page:
+            page = candidate
+    if not page:
+        return "web_search error: no response"
     blocks = re.findall(r'<li class="b_algo".*?</li>', page, re.S)
     out: list[str] = []
     for b in blocks[:8]:
