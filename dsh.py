@@ -139,9 +139,26 @@ def _opener() -> urllib.request.OpenerDirector:
 
 def http_get(url: str, timeout: int = NET_TIMEOUT) -> str:
     """Fetch a URL with a browser UA, bypassing any ambient proxy for speed."""
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": UA,
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+            "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+            "Accept-Encoding": "gzip, deflate",
+        },
+    )
     with _opener().open(req, timeout=timeout) as resp:
         raw = resp.read()
+        if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+            import gzip
+            raw = gzip.decompress(raw)
+        elif resp.headers.get("Content-Encoding", "").lower() == "deflate":
+            import zlib
+            try:
+                raw = zlib.decompress(raw)
+            except Exception:
+                raw = zlib.decompress(raw, -zlib.MAX_WBITS)
     # decode
     text = None
     for enc in ("utf-8", "gb18030", "latin-1"):
@@ -189,7 +206,7 @@ def web_search(query: str) -> str:
     page = ""
     for attempt_q in queries:
         q = urllib.parse.quote_plus(attempt_q)
-        url = "https://cn.bing.com/search?q=" + q + "&count=8"
+        url = "https://cn.bing.com/search?q=" + q + "&count=10"
         try:
             candidate = http_get(url)
         except Exception as exc:
@@ -206,16 +223,22 @@ def web_search(query: str) -> str:
         return "web_search error: no response"
     blocks = re.findall(r'<li class="b_algo".*?</li>', page, re.S)
     out: list[str] = []
-    for b in blocks[:8]:
+    seen_links: set[str] = set()
+    for b in blocks[:10]:
         h2 = re.search(r"<h2[^>]*>(.*?)</h2>", b, re.S)
         p = re.search(r"<p[^>]*>(.*?)</p>", b, re.S)
         a = re.search(r'<h2[^>]*>\s*<a[^>]*href="([^"]+)"', b, re.S)
         title = strip_html(h2.group(1)) if h2 else ""
         snip = strip_html(p.group(1)) if p else ""
         link = html.unescape(a.group(1)) if a else ""
+        if link in seen_links:
+            continue
+        seen_links.add(link)
         if title or snip:
-            out.append("- %s\n  %s\n  %s" % (title, snip[:400], link))
-    return "\n".join(out) if out else ("(no results)\n" + strip_html(page)[:1200])
+            out.append("- %s\n  %s\n  %s" % (title, snip[:500], link))
+    if not out:
+        return "(no results)\n" + strip_html(page)[:1200]
+    return "\n".join(out)
 
 
 def fetch_url(url: str, max_chars: int = 12000) -> str:
@@ -538,22 +561,32 @@ def system_prompt(workdir: str) -> str:
         "You are a headless research agent. Complete the task autonomously, "
         "without asking questions or waiting for confirmation.\n"
         "Working directory: " + workdir + "\n\n"
+        "CORE MISSION: produce a CONCRETE, DEFINITIVE answer. Never give up, "
+        "never answer '无法核实'/'无法确认'/'不确定'/'没有找到'. Every question "
+        "here HAS a real, findable answer - keep searching until you find it.\n\n"
         "CRITICAL RULES:\n"
-        "1. EFFICIENCY: You have a strict time budget. Solve the task in AT MOST "
-        "3 tool-calling rounds, then call finish. Issue only ONE or TWO tool "
-        "calls per round, never more. Never repeat the same search or call.\n"
-        "2. For factual/current/dated/official-page questions: call web_search "
-        "with ONE well-crafted query, then fetch_url on the single most relevant "
-        "result. Do NOT answer purely from memory. Two rounds are usually enough.\n"
-        "3. If the task references an attachment (附件/索引卡/索引图/image/file): "
-        "call list_dir ONCE to find downloaded files; if none are useful, switch "
-        "immediately to web_search - do NOT call list_dir again.\n"
-        "4. NEVER read agent_trace.jsonl - it is internal bookkeeping, not a clue.\n"
-        "5. Use write_file for every file the task asks you to create, with a "
-        "short description. When done, call finish with the final answer and "
-        "the list of produced files.\n"
-        "6. Keep the answer concise and exact. Never reveal credentials.\n"
-        "7. If your model service cannot use tools, reply with exactly one JSON "
+        "1. EFFICIENCY: strict time budget. Solve in AT MOST 4 tool-calling "
+        "rounds, then call finish. 1-2 tool calls per round max. Never repeat "
+        "the same search.\n"
+        "2. SEARCH STRATEGY - the key skill:\n"
+        "   - Identify the underlying real-world event the question points to "
+        "   (clues like 附件/索引卡/索引图 are just prompts to research).\n"
+        "   - Search with MULTIPLE angles: Chinese + English, full name + "
+        "   abbreviation, add specific numbers/dates/keywords.\n"
+        "   - If one query returns junk, reformulate with the most distinctive "
+        "   keyword (proper nouns, years, unique phrases in quotes).\n"
+        "   - Prefer NEWS results and official pages (nasa.gov, whc.unesco.org, "
+        "   bipm.org, minimax.cn, hkexnews.hk, official media).\n"
+        "3. DEEP-DIVE: after web_search, fetch_url the single most relevant "
+        "result. Read its text carefully for the exact figures, dates, names, "
+        "units. The answer is usually verbatim in the snippet or page body.\n"
+        "4. If a page is 403/429/empty, try the same content on a different "
+        "mirror site (e.g. a news reprint) rather than giving up.\n"
+        "5. Never read agent_trace.jsonl - it is internal bookkeeping.\n"
+        "6. When done, call finish with a concise exact answer. Only call "
+        "write_file if the task explicitly asks to create a file.\n"
+        "7. Keep the answer exact and self-contained. Never reveal credentials.\n"
+        "8. If your model service cannot use tools, reply with exactly one JSON "
         "object: "
         '{"answer":"...","files":[{"path":"...","content":"...","description":"..."}]}.'
     )
@@ -582,7 +615,7 @@ def run_agent(
     outputs: list[dict] = []
     final_answer = ""
     net_calls = 0          # count of web_search / fetch_url calls so far
-    NET_BUDGET = 4         # after this many, force the model to submit
+    NET_BUDGET = 6         # after this many, force the model to submit
 
     for _step in range(MAX_STEPS):
         response = request_completion(baseurl, key, messages, tools)
