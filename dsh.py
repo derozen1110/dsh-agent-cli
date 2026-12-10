@@ -458,8 +458,24 @@ def execute_tool(
                 continue
             p = str(item.get("path", ""))
             c = str(item.get("content", "")).strip()
-            if p and c:
-                outputs.append({"path": p, "content": c})
+            if not p or not c:
+                continue
+            # Models often declare an output file in finish without ever calling
+            # write_file. Materialize it so the Runner can read it (else output_error).
+            full = resolve_path(workdir, p)
+            if not os.path.isfile(full):
+                try:
+                    parent = os.path.dirname(os.path.abspath(full))
+                    if parent:
+                        os.makedirs(parent, exist_ok=True)
+                    body = str(item.get("body") or c)
+                    with open(full, "w", encoding="utf-8", newline="") as fh:
+                        fh.write(body)
+                    log("finish: materialized missing output %s" % p)
+                except Exception as exc:
+                    log("finish: could not create %s: %s" % (p, exc))
+                    continue
+            outputs.append({"path": p, "content": c})
         return "submitted", True, outputs, answer
 
     return "error: unknown tool " + name, False, [], None
